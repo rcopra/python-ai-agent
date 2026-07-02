@@ -22,6 +22,12 @@ def main():
             }
         ]
     )
+    
+    if res.usage is None:
+        raise RuntimeError("api request failed")
+
+    print(f"Prompt tokens: {res.usage.prompt_tokens}")
+    print(f"Response tokens: {res.usage.completion_tokens}")
     print(res.choices[0].message.content)
 
 if __name__ == "__main__":
